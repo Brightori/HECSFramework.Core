@@ -74,7 +74,8 @@ namespace Components
 
         public void SetValue(float value)
         {
-            currentValue = value;
+            var calc = modifiersContainer.GetCalculatedValue();
+            currentValue = value > calc ? calc : value;
         }
 
         public void ChangeValue(float value)

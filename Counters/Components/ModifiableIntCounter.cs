@@ -10,7 +10,7 @@ namespace Components
         public int Value => currentValue;
         public int MaxValue => modifiersContainer.GetCalculatedValue();
         public int Id { get; private set; }
-        public int GetForceCalculatedValue => modifiersContainer.GetCalculatedValue();
+        public int GetForceCalculatedValue => modifiersContainer.GetForceCalculatedValue();
 
         public int SetupValue => currentValue;
 
@@ -76,7 +76,8 @@ namespace Components
 
         public void SetValue(int value)
         {
-           currentValue = value;
+            var calc = modifiersContainer.GetCalculatedValue();
+            currentValue = value > calc ? calc : value;
         }
 
         public void ChangeValue(int value)
@@ -92,8 +93,21 @@ namespace Components
 
         private void UpdateValueWithModifiers(int oldValue, int oldCalculated)
         {
-            var percent = oldCalculated > 0 ? oldValue / oldCalculated : 1;
-            currentValue = (modifiersContainer.GetCalculatedValue() * percent);
+            var calc = modifiersContainer.GetCalculatedValue();
+
+            if (oldCalculated <= 0)
+            {
+                currentValue = calc;
+                return;
+            }
+
+            var scaled = (long)oldValue * calc;
+            var result = scaled / oldCalculated;
+
+            if (scaled % oldCalculated > 0)
+                result++;
+
+            currentValue = (int)result;
         }
 
         public void Dispose()
@@ -104,6 +118,7 @@ namespace Components
         public void Reset()
         {
             modifiersContainer.Reset();
+            currentValue = modifiersContainer.GetCalculatedValue();
         }
 
         public IEnumerable<IModifier<int>> GetModifiers() => modifiersContainer.GetModifiers();

@@ -37,7 +37,7 @@ namespace Components
         public void RemoveModifier(Guid owner, IModifier<int> modifier, bool unique = false)
         {
             var oldValue = Value;
-            modifiableIntCounter.RemoveModifier(owner, modifier);
+            modifiableIntCounter.RemoveModifier(owner, modifier, unique);
 
             if (isReactive)
                 Owner.Command(GetDiffCommand(oldValue));
