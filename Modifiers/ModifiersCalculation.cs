@@ -1,4 +1,6 @@
-﻿namespace HECSFramework.Core
+﻿using System;
+
+namespace HECSFramework.Core
 {
     public static class ModifiersCalculation
     {
@@ -22,25 +24,23 @@
                     }
                     break;
                 case ModifierValueType.Percent:
-                    var percent = modifiedValue / 100;
                     switch (modifierCalculationType)
                     {
                         case ModifierCalculationType.Add:
-                            return modifiedValue + percent * parametr;
+                            return modifiedValue + modifiedValue * parametr / 100;
                         case ModifierCalculationType.Subtract:
-                            return modifiedValue - percent * parametr;
+                            return modifiedValue - modifiedValue * parametr / 100;
                         case ModifierCalculationType.Multiply:
-                            return modifiedValue * percent * parametr;
+                            return modifiedValue * parametr / 100;
                         case ModifierCalculationType.Divide:
                             if (parametr > 0)
-                                return modifiedValue / (percent * parametr);
+                                return modifiedValue * 100 / parametr;
                             break;
                     }
                     break;
             }
 
-
-            return -1;
+            return modifiedValue;
         }
 
         public static int GetResult(in int modifiedValue, in int parametr, ModifierCalculationType modifierCalculationType, ModifierValueType modifierValueType)
@@ -63,23 +63,25 @@
                     }
                     break;
                 case ModifierValueType.Percent:
-                    var percent = modifiedValue / 100;
                     switch (modifierCalculationType)
                     {
                         case ModifierCalculationType.Add:
-                            return modifiedValue + percent * parametr;
+                            return modifiedValue + PercentOf(modifiedValue, parametr);
                         case ModifierCalculationType.Subtract:
-                            return modifiedValue - percent * parametr;
+                            return modifiedValue - PercentOf(modifiedValue, parametr);
                         case ModifierCalculationType.Multiply:
-                            return modifiedValue * percent * parametr;
+                            return PercentOf(modifiedValue, parametr);
                         case ModifierCalculationType.Divide:
                             if (parametr > 0)
-                                return modifiedValue / (percent * parametr);
+                                return (int)MathF.Round(modifiedValue * 100f / parametr);
                             break;
                     }
                     break;
             }
-            return -1;
+
+            return modifiedValue;
         }
+
+        private static int PercentOf(int value, int percent) => (int)MathF.Round(value * percent / 100f);
     }
 }
