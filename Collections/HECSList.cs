@@ -100,9 +100,9 @@ namespace HECSFramework.Core
         public int Add(T value)
         {
             var index = length;
-            if (++length == capacity)
+            if (++length >= capacity)
             {
-                ArrayHelpers.Grow(ref Data, capacity <<= 1);
+                ArrayHelpers.Grow(ref Data, capacity = Math.Max(4, capacity << 1));
             }
 
             Data[index] = value;
@@ -113,8 +113,8 @@ namespace HECSFramework.Core
         {
             if (neededIndex >= capacity)
             {
-                ArrayHelpers.Grow(ref Data, neededIndex * 2);
-                capacity = neededIndex * 2;
+                capacity = Math.Max(4, neededIndex * 2);
+                ArrayHelpers.Grow(ref Data, capacity);
             }
 
             Data[neededIndex] = value;
@@ -143,6 +143,8 @@ namespace HECSFramework.Core
                 var newSize = length + other.length;
                 if (newSize > capacity)
                 {
+                    capacity = Math.Max(4, capacity);
+
                     while (newSize > capacity)
                     {
                         capacity <<= 1;
@@ -171,7 +173,12 @@ namespace HECSFramework.Core
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public void Swap(int source, int destination) => Data[destination] = Data[source];
+        public void Swap(int source, int destination)
+        {
+            var item = Data[destination];
+            Data[destination] = Data[source];
+            Data[source] = item;
+        }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public int IndexOf(T value) => ArrayHelpers.IndexOf(Data, value, Comparer, length);
@@ -196,6 +203,11 @@ namespace HECSFramework.Core
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void RemoveAt(int index)
         {
+            if ((uint)index >= (uint)length)
+            {
+                throw new ArgumentOutOfRangeException(nameof(index));
+            }
+
             --length;
             if (index < length)
             {
@@ -208,38 +220,35 @@ namespace HECSFramework.Core
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool RemoveAtSwap(int index)
         {
-            if (index < 0)
+            if ((uint)index >= (uint)length)
             {
                 return false;
             }
 
-            if (length-- > 1)
-            {
-                int oldIndex = length;
-                int newIndex = index;
-
-                Data[newIndex] = Data[oldIndex];
-                Data[oldIndex] = default;
-                return true;
-            }
-            else
-            {
-                Data[0] = default;
-            }
-
-            return false;
+            --length;
+            Data[index] = Data[length];
+            Data[length] = default;
+            return true;
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool RemoveAtSwap(int index, out T newValue)
         {
+            if ((uint)index >= (uint)length)
+            {
+                newValue = default;
+                return false;
+            }
+
             if (length-- > 1)
             {
                 var oldIndex = length;
                 newValue = Data[index] = Data[oldIndex];
+                Data[oldIndex] = default;
                 return true;
             }
 
+            Data[0] = default;
             newValue = default;
             return false;
         }
