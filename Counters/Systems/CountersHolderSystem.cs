@@ -13,7 +13,7 @@ namespace Systems
         [Required]
         public CountersHolderComponent CountersHolder;
 
-        [Required]
+        [Required, NonSerialized]
         public ModifiersHolderComponent ModifiersHolderComponent;
 
         public Guid ListenerGuid { get; } = Guid.NewGuid();

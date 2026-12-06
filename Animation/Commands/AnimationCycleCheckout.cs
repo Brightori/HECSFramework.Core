@@ -7,6 +7,7 @@ namespace Commands
     [Documentation(Doc.Animation, Doc.HECS, "This is for cases when we need checkout animation through many cycles, not only one cycle")]
     public struct AnimationCycleCheckout : ICommand
     {
+        [NonSerialized]
         public Guid Owner;
 
         public int AnimationEventID;

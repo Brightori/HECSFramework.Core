@@ -12,6 +12,7 @@ namespace Components
     {
         //this collection holds all counters
         private readonly Dictionary<int, ICounter> counters = new Dictionary<int, ICounter>();
+        [NonSerialized]
         public  ReadOnlyDictionary<int, ICounter> Counters;
 
         public void AddCounter(ICounter counter)

@@ -19,7 +19,9 @@ namespace Components
         public List<Entity> AvailableAbilities = new List<Entity>(2);
 
         //this collection help us execute abilities by id
+        [NonSerialized]
         public Dictionary<int, Entity> IndexToAbility = new Dictionary<int, Entity>();
+        [NonSerialized]
         public Dictionary<Guid, Entity> GuidToAbility = new Dictionary<Guid, Entity>();
 
         public void AddAvailableAbility(Entity ability)

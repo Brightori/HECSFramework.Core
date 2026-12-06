@@ -15,8 +15,10 @@ namespace HECSFramework.Core
         public readonly HashSet<int> Components = new HashSet<int>(8);
 
         public int WorldId => World.Index;
+        [NonSerialized]
         public World World;
 
+        [NonSerialized]
         public Guid GUID;
         public string ID = ClearEntity;
 

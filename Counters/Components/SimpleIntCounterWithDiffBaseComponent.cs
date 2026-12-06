@@ -1,8 +1,10 @@
-﻿using Commands;
+﻿using System;
+using Commands;
 using HECSFramework.Core;
 
 namespace Components
 {
+    [Serializable]
     [Documentation(Doc.HECS, Doc.Counters, "Simple int counter component with sending command on change value")]
     public abstract class SimpleIntCounterWithDiffBaseComponent : BaseComponent, ICounter<int>
     {

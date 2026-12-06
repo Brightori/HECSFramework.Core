@@ -7,11 +7,13 @@ namespace HECSFramework.Core
     [Serializable]
     public struct FastEntity
     {
+        [NonSerialized]
         public World World;
         public ushort Index;
         public ushort Generation;
         public bool IsReady;
         public bool Updated;
+        [NonSerialized]
         public HashSet<int> ComponentIndeces;
 
         public static ref FastEntity Get(World world = null)

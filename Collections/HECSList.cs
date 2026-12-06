@@ -36,6 +36,7 @@ namespace HECSFramework.Core
             }
         }
 
+        [NonSerialized]
         public EqualityComparer<T> Comparer;
         private SortComparer sortComparer;
 
