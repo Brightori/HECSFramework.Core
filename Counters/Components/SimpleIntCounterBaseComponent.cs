@@ -1,8 +1,10 @@
+using System;
 using HECSFramework.Core;
 
 
 namespace Components
 {
+    [Serializable]
     public abstract class SimpleIntCounterBaseComponent : BaseComponent, ICounter<int>
     {
         public abstract  int Value { get; protected set; }
