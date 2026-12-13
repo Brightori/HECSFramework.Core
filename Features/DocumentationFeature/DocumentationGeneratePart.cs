@@ -111,10 +111,14 @@ namespace HECSFramework.Core.Generator
                 if (string.IsNullOrEmpty(s))
                     continue;
 
-                body.Add(new TabSimpleSyntax(6, $"{CParse.Quote + s + CParse.Quote + CParse.Comma}"));
+                body.Add(new TabSimpleSyntax(6, $"{CParse.Quote + Escape(s) + CParse.Quote + CParse.Comma}"));
             }
 
             return tree;
         }
+
+        //текст атрибута уходит в строковый литерал: кавычки, обратные слеши и переводы строк экранируются
+        private static string Escape(string text)
+            => text.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r", "\\r").Replace("\n", "\\n");
     }
 }
